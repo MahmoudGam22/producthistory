@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="product_history_template" name="Product History Page">
+        <t t-call="portal.portal_layout">
+            <div class="container my-4">
+                <h2>كنزي</h2>
+                <ul class="list-unstyled">
+                    <t t-foreach="products" t-as="product">
+                        <li class="mb-3 d-flex align-items-center gap-3">
+                            <img t-if="product['image']" t-att-src="'data:image/png;base64,%s' % product['image']"
+                                 style="width: 64px; height: 64px; object-fit: contain;" class="rounded border"/>
+                            <div>
+                                <strong>
+                                    <t t-esc="product['name']"/>
+                                </strong>
+
+                                <small>Date:
+                                    <t t-esc="product['invoice_date']"/>
+                                </small>
+                                <br/>
+                                <small>Quantity:
+                                    <t t-esc="product['quantitycd']"/>
+                                </small>
+                                <br/>
+                                <small>Total:
+                                    <t t-esc="product['price_subtotal']"/>
+                                    <t t-esc="product['currency_symbol']"/>
+                                </small>
+                            </div>
+                        </li>
+                    </t>
+                </ul>
+            </div>
+        </t>
+    </template>
+    <template id="product_history_portal_home_inherit" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[@class='o_portal_my_home']" position="inside">
+            <div class="o_portal_category row g-2 mt-3">
+                <t t-call="portal.portal_docs_entry">
+                    <!--                    <t t-set="icon" t-value="'/product_history/static/src/img/t.svg'"/>-->
+                    <!--                    <t t-set="icon_style" t-value="'width:32px; height:auto;'"/>-->
+                    <t t-set="title">
+                        <span style="font-size: 2rem; font-weight: bold;">كنزي</span>
+                    </t>
+                    <t t-set="text">
+                        <span style="font-size: 1.5rem;">جميع المنتجات السابقة</span>
+                    </t>
+                    <t t-set="url" t-value="'/my/product_history'"/>
+                    <t t-set="config_card" t-value="True"/>
+                </t>
+            </div>
+        </xpath>
+    </template>
+</odoo>
